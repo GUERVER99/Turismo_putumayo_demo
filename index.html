@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turismo Putumayo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary-color: #2E7D32;
+            --secondary-color: #4CAF50;
+            --accent-color: #FFC107;
+            --dark-color: #1B5E20;
+            --light-color: #E8F5E9;
+            --text-color: #333;
+            --text-light: #fff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+        /* Navegación */
+        .nav-menu {
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-menu a {
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            padding: 5px 10px;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            padding: 5px;
+            width: 150px;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-bar button {
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+        /* Menú hamburguesa */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Hero Slider */
+        .hero-slider {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: var(--text-light);
+            padding: 2rem;
+        }
+
+        .slide-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .slide-content p {
+            max-width: 600px;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            margin-left: 8px;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background-color: var(--accent-color);
+        }
+
+        /* Sección de actividades */
+        .activities {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .activity-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .activity-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .activity-info {
+            padding: 1.5rem;
+        }
+
+        .activity-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .activity-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* Sección de comentarios */
+        .reviews {
+            background-color: var(--light-color);
+            padding: 3rem 0;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .reviewer-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .rating {
+            color: var(--accent-color);
+        }
+
+        .review-text {
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Sección de políticas */
+        .policies {
+            padding: 3rem 0;
+        }
+
+        .policies-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .policies-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .policies-content p {
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--text-light);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .contact-info li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+        .partners {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .partner-logo {
+            width: 80px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Media Queries */
+        @media (max-width: 992px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                margin: 0;
+                text-align: center;
+                padding: 0.8rem 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .search-bar {
+                margin-top: 1rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .search-bar input {
+                width: 80%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-slider {
+                height: 400px;
+            }
+
+            .slide-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .activities-grid,
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-mountain"></i>
+                <span>TURISMO PUTUMAYO</span>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#inicio">INICIO</a></li>
+                    <li><a href="#destinos">DESTINOS</a></li>
+                    <li><a href="#reservas">RESERVAS</a></li>
+                    <li><a href="#eventos">EVENTOS</a></li>
+                    <li><a href="#acerca">ACERCA DE NOSOTROS</a></li>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Buscar...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                </ul>
+            </nav>
+            
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Slider -->
+    <section class="hero-slider" id="inicio">
+        <div class="slide active" style="background-image: url('montañas.webp')">
+            <div class="slide-content">
+                <h2>Descubre la Magia del Putumayo</h2>
+                <p>Explora paisajes únicos, cultura vibrante y aventuras inolvidables en el corazón de la Amazonía colombiana.</p>
+                <a href="#destinos" class="btn">Ver Destinos</a>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('rios.jpg')">
+            <div class="slide-content">
+                <h2>Aventura en nuestros rios</h2>
+                <p>Vive experiencias únicas en los rios que comunican al fin del mundo.</p>
+                <a href="#actividades" class="btn">Ver Actividades</a>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('indigenas.jpg')">
+            <div class="slide-content">
+                <h2>Cultura y tradicion</h2>
+                <p>Descubre impresionantes tradiciones de la comunidad Inga y kametsa.</p>
+                <a href="#reservas" class="btn">Reservar Ahora</a>
+            </div>
+        </div>
+        <div class="slider-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+        </div>
+    </section>
+
+    <!-- Sección de Actividades -->
+    <section class="activities" id="actividades">
+        <div class="container">
+            <h2 class="section-title">ACTIVIDADES DESTACADAS</h2>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-img" style="background-image: url('senderismo.jpg')"></div>
+                    <div class="activity-info">
+                        <h3>Senderismo en la Selva</h3>
+                        <p>Explora senderos únicos rodeados de biodiversidad y paisajes impresionantes.</p>
+                        <a href="#" class="btn">Más Información</a>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-img" style="background-image: url('Rafting.jpg')"></div>
+                    <div class="activity-info">
+                        <h3>Rafting en Ríos Amazónicos</h3>
+                        <p>Aventúrate en emocionantes descensos por ríos de aguas bravas.</p>
+                        <a href="#" class="btn">Más Información</a>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-img" style="background-image: url('Inga.webp')"></div>
+                    <div class="activity-info">
+                        <h3>Turismo Cultural Indígena</h3>
+                        <p>Conoce las tradiciones y costumbres de las comunidades ancestrales.</p>
+                        <a href="#" class="btn">Más Información</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Comentarios -->
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-title">COMENTARIOS DE CLIENTES</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">MC</div>
+                            <div class="reviewer-info">
+                                <h4>María Camila</h4>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Una experiencia increíble. El guía fue muy conocedor y el paisaje simplemente espectacular. Definitivamente volveré."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">JL</div>
+                            <div class="reviewer-info">
+                                <h4>José Luis</h4>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"La organización del tour fue impecable. Disfruté cada momento, especialmente el avistamiento de aves."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">AS</div>
+                            <div class="reviewer-info">
+                                <h4>Ana Sofía</h4>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"La conexión con la naturaleza y las comunidades locales fue una experiencia transformadora. Altamente recomendado."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Políticas -->
+    <section class="policies">
+        <div class="container">
+            <h2 class="section-title">POLÍTICAS TDDP</h2>
+            <div class="policies-content">
+                <h3>Términos, Condiciones y Políticas de Privacidad</h3>
+                <p>En Turismo Putumayo nos comprometemos a proteger tu privacidad y garantizar una experiencia segura y satisfactoria para todos nuestros clientes.</p>
+                <p>Nuestras políticas incluyen:</p>
+                <ul>
+                    <li>Protección de datos personales según la legislación colombiana</li>
+                    <li>Cancelaciones y reembolsos con 48 horas de anticipación</li>
+                    <li>Compromiso con el turismo sostenible y responsable</li>
+                    <li>Seguros de viaje incluidos en todos nuestros paquetes</li>
+                </ul>
+                <p>Para más información, contáctanos a través de nuestros canales oficiales.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CONTACTOS</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Colon, Putumayo, Colombia</li>
+                        <li><i class="fas fa-phone"></i> +57 123 456 7890</li>
+                        <li><i class="fas fa-envelope"></i> info@turismoputumayo.com</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>SOPORTE</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                        <li><a href="#">Centro de Ayuda</a></li>
+                        <li><a href="#">Contactar Soporte</a></li>
+                        <li><a href="#">Estado de Reservas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>SOCIOS Y PATROCINADORES</h3>
+                    <div class="partners">
+                        <div class="partner-logo">MIN TIC</div>
+                        <div class="partner-logo">IMPULSA COLOMBIA</div>
+                        <div class="partner-logo">PANTERA MAKERS</div>
+                        <div class="partner-logo">SENA</div>
+                        <div class="partner-logo">MIN IND Y TUR</div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>DERECHOS RESERVADOS TP 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menú hamburguesa
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Slider de imágenes
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const slideInterval = 4000; // 4 segundos
+
+        function showSlide(n) {
+            // Ocultar todas las slides
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Remover clase active de todos los dots
+            dots.forEach(dot => {
+                dot.classList.remove('active');
+            });
+            
+            // Mostrar la slide actual
+            slides[n].classList.add('active');
+            dots[n].classList.add('active');
+            currentSlide = n;
+        }
+
+        function nextSlide() {
+            let next = currentSlide + 1;
+            if (next >= slides.length) {
+                next = 0;
+            }
+            showSlide(next);
+        }
+
+        // Iniciar el slider automático
+        let slideTimer = setInterval(nextSlide, slideInterval);
+
+        // Agregar eventos a los dots
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                clearInterval(slideTimer);
+                showSlide(index);
+                slideTimer = setInterval(nextSlide, slideInterval);
+            });
+        });
+
+        // Pausar slider al pasar el mouse
+        const slider = document.querySelector('.hero-slider');
+        slider.addEventListener('mouseenter', () => {
+            clearInterval(slideTimer);
+        });
+
+        slider.addEventListener('mouseleave', () => {
+            slideTimer = setInterval(nextSlide, slideInterval);
+        });
+    </script>
+</body>
+</html>
